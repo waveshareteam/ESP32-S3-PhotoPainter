@@ -32,13 +32,9 @@ To flash, replace the final `build` with `flash monitor`; optionally add `-p COM
 
 烧录时将末尾的 `build` 替换为 `flash monitor`；可在前面添加 `-p COM20` 指定实际串口。IDF 6.1 的 `flash` 同时烧录配套 Flash 语音资源。先退出占用串口的监视器。
 
-Both modified versions were compiled in the original development workspace; this repository copy was checked file-by-file and has not been rebuilt or flashed in its new location. `02_SDCARD` remains the shared SD resource directory. `03_Firmware` contains the two modified merged firmware images listed below.
+`02_SDCARD` remains the shared SD resource directory. `03_Firmware` contains the two modified merged firmware images listed below.
 
-两套修改版已在原开发目录编译通过；本次移入仓库逐文件核对，尚未在新位置重新编译或烧录。`02_SDCARD` 仍为共用 SD 卡资源；`03_Firmware` 放置下表所列的两份修改版集合固件。
-
-See [IDF 6.1 code and operation documentation / 代码与操作说明](01_Example/xiaozhi-esp32-IDF6.1/代码分析与完整操作说明.md) and [refresh behavior / 图片刷新说明](01_Example/xiaozhi-esp32-IDF6.1/migration/refresh-fix-report.md). Paths in older migration audit records refer to the original development workspace. Some local helper scripts have machine-specific environment paths; the commands above use your activated environment.
-
-历史迁移审计记录中的路径指向原开发目录；部分辅助脚本含本机环境路径，其他电脑建议使用上述已激活环境下的构建命令。
+`02_SDCARD` 仍为共用 SD 卡资源；`03_Firmware` 放置下表所列的两份修改版集合固件。
 
 ## Merged firmware / 集合固件
 
@@ -72,7 +68,6 @@ Merged-image gaps are filled with `0xFF`, so flashing these files overwrites NVS
 - IDF 6.1 additionally supports redrawing the current in-memory frame without a weather request or image generation. The IDF 5.5.2 version has no separate current-frame redraw tool; ambiguous image-refresh requests require clarification.
 - Preserve the original modes, buttons, LEDs and image-processing workflow. The IDF 6.1 port bridges Wi-Fi credentials between AI provisioning and network mode, and losslessly compresses mode prompts to fit the original partitions.
 - Physical device validation and cloud-model instruction following still require testing. The historical changelog below is retained.
-
 
 ### [1.5.0] 2026/05/20
 - Mainly updated large models and re-adapted AI image generation based on large models
@@ -119,7 +114,6 @@ Merged-image gaps are filled with `0xFF`, so flashing these files overwrites NVS
 - 两套修改版均使用火山方舟 Seedream 5.0 Flash，生成 1280×720 JPEG 后缩放并执行六色抖动。请在 SD 卡 AI 配置中填写账号实际可用的模型 ID；请求已移除不支持的 `sequential_image_generation`、`stream` 参数。
 - 下方 4.0 模型为官方历史版本记录。
 
-
 ### [1.5.0] 2026/05/20
 - 选择火山方舟模型,模型选择:Doubao-Seedream-4.0
 
@@ -131,7 +125,6 @@ Merged-image gaps are filled with `0xFF`, so flashing these files overwrites NVS
 - IDF 6.1 版新增当前内存画面重刷，不联网更新天气、不生图；本次开机尚无有效画面时提示先显示图片。IDF 5.5.2 版没有独立重刷工具，图片刷新意图不明确时先询问。
 - 保留原模式、按键、LED 和图片处理方式。IDF 6.1 版兼容新版配网信息与原网络模式，并无损压缩模式提示音以适配原分区。
 - 实机操作和云端 AI 对提示词的遵循仍需验证，以下官方历史更新日志保留。
-
 
 ### [1.5.0] 2026/05/20
 - 主要针对大模型更新,重新适配大模型AI生图
