@@ -12,7 +12,7 @@
 | Folder / 目录 | ESP-IDF | Xiaozhi core / 小智核心 | Build directory / 构建目录 |
 | --- | --- | --- | --- |
 | [`01_Example/xiaozhi-esp32`](01_Example/xiaozhi-esp32) | 5.5.2 | 2.0.1 | `build` |
-| [`01_Example/xiaozhi-esp32-IDF6.1`](01_Example/xiaozhi-esp32-IDF6.1) | 6.1 | 2.5.2 | `build-idf61` |
+| [`01_Example/xiaozhi-esp32-IDF6.1`](01_Example/xiaozhi-esp32-IDF6.1) | 6.1 | 2.5.2 | `build` |
 
 The original example folder contains the modified IDF 5.5.2 project. The additional folder contains the IDF 6.1 port. Existing source filenames and internal paths are retained. Build caches and downloaded `managed_components` are omitted; ESP-IDF Component Manager downloads dependencies on the first build.
 
@@ -45,17 +45,21 @@ Open a separate terminal with ESP-IDF 6.1 activated and set its working director
 
 ```powershell
 idf.py --version
-idf.py -C ./migration/idf61-project -B ./build-idf61 build
+idf.py build
 ```
 
-Check that the reported version is 6.1. `migration/idf61-project` is the CMake entry point; `build-idf61` is the output directory under the current project. Keep both `-C` and `-B`; running plain `idf.py build` from the IDF 6.1 project root is not supported by this layout.
+Check that the reported version is 6.1. The project root is the CMake entry point. Build output is written to `build`, and downloaded dependencies are stored in the root `managed_components` directory. Mode prompt resources are generated automatically.
 
-确认版本输出为 6.1。`migration/idf61-project` 是 CMake 构建入口，`build-idf61` 是当前工程下的输出目录。请保留 `-C` 和 `-B`；此工程布局不支持在 IDF 6.1 工程根目录直接执行 `idf.py build`。
+确认版本输出为 6.1。工程根目录就是 CMake 入口，编译产物输出到 `build`，依赖下载到根目录 `managed_components`，模式提示音资源自动生成。
+
+When upgrading an existing local copy from the earlier layout, move the old `build` and root `managed_components` directories outside the project before the first build. Keep your source files and SD card configuration. The former `migration/idf61-project` entry and `build-idf61` output are no longer used.
+
+已有旧布局的本地副本首次升级时，请先将旧 `build` 和根目录 `managed_components` 移到工程外备份，保留源码及 SD 卡配置，再重新编译。原 `migration/idf61-project` 入口和 `build-idf61` 输出不再使用。
 
 To flash and open the serial monitor from the same project directory / 需要烧录并查看日志时，在同一工程目录执行：
 
 ```powershell
-idf.py -C ./migration/idf61-project -B ./build-idf61 -p COM20 flash monitor
+idf.py -p COM20 flash monitor
 ```
 
 The two sections are alternatives for different ESP-IDF environments; do not run both in one terminal without switching environments. Replace `COM20` with your actual port, or omit `-p COM20` for automatic detection. Close any existing serial monitor before flashing. The IDF 6.1 `flash` command also writes the matching Flash speech assets.

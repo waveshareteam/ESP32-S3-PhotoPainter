@@ -7,6 +7,6 @@
     "version": "6.1.0",
     "commit": "fff9895c82d744c7237be8847347bdd1b07c6643"
   },
-  "active_dependencies": "migration/idf61-project/dependencies.lock",
-  "active_build": "build-idf61"
+  "active_dependencies": "dependencies.lock",
+  "active_build": "build"
 }

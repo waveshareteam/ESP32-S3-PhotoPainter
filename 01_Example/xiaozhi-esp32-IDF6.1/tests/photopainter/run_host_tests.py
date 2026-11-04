@@ -351,7 +351,7 @@ int main(int argc,char** argv){
 pcm_file=OUT/'test_pcm.cpp'
 pcm_file.write_text(pcm_source+body('components/port_bsp/codec_bsp.cpp','int CodecPort::Codec_GetMusicSizt')+
     body('components/port_bsp/codec_bsp.cpp','uint8_t *CodecPort::Codec_GetMusicData')+pcm_checks,encoding='utf-8')
-zlib=ROOT/'migration/idf61-project/managed_components/espressif__zlib/zlib'
+zlib=ROOT/'managed_components/espressif__zlib/zlib'
 subprocess.run(['cl','/nologo','/EHsc','/std:c++17','/utf-8','/D_CRT_SECURE_NO_WARNINGS',str(pcm_file),
     '/I'+str(ROOT/'components/port_bsp'),'/I'+str(zlib),
     *[str(zlib/name) for name in ['uncompr.c','inflate.c','inffast.c','inftrees.c','zutil.c','adler32.c','crc32.c']],
