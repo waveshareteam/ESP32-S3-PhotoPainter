@@ -18,19 +18,49 @@ The original example folder contains the modified IDF 5.5.2 project. The additio
 
 原示例目录放置修改后的 IDF 5.5.2 工程，新增目录放置 IDF 6.1 移植工程。保留各工程已有源码文件名和内部层级；不包含构建缓存及自动下载的 `managed_components`，首次编译需联网获取依赖。
 
-Activate the matching ESP-IDF environment first, then run the commands below from the repository root. / 先激活对应版本的 ESP-IDF 环境，再在仓库根目录执行：
+### Build the IDF 5.5.2 project / 编译 IDF 5.5.2 工程
+
+Open a terminal with ESP-IDF 5.5.2 activated and set its working directory to `01_Example/xiaozhi-esp32` inside your cloned repository. Run the following commands from that project directory:
+
+打开已激活 ESP-IDF 5.5.2 的终端，进入克隆仓库中的 `01_Example/xiaozhi-esp32` 目录，再执行：
 
 ```powershell
-# ESP-IDF 5.5.2
-idf.py -C ./01_Example/xiaozhi-esp32 -B ./01_Example/xiaozhi-esp32/build build
-
-# ESP-IDF 6.1
-idf.py -C ./01_Example/xiaozhi-esp32-IDF6.1/migration/idf61-project -B ./01_Example/xiaozhi-esp32-IDF6.1/build-idf61 build
+idf.py --version
+idf.py build
 ```
 
-To flash, replace the final `build` with `flash monitor`; optionally add `-p COM20` before it, using your actual port. The IDF 6.1 build also generates matching Flash assets, which are included by `flash`.
+Check that the reported version is 5.5.2. Build output is written to this project's `build` directory. To flash and open the serial monitor from the same directory:
 
-烧录时将末尾的 `build` 替换为 `flash monitor`；可在前面添加 `-p COM20` 指定实际串口。IDF 6.1 的 `flash` 同时烧录配套 Flash 语音资源。先退出占用串口的监视器。
+确认版本输出为 5.5.2，编译产物位于当前工程的 `build` 目录。需要烧录并查看日志时，在同一目录执行：
+
+```powershell
+idf.py -p COM20 flash monitor
+```
+
+### Build the IDF 6.1 project / 编译 IDF 6.1 工程
+
+Open a separate terminal with ESP-IDF 6.1 activated and set its working directory to `01_Example/xiaozhi-esp32-IDF6.1` inside your cloned repository. Run the following commands from that project directory:
+
+另开已激活 ESP-IDF 6.1 的终端，进入克隆仓库中的 `01_Example/xiaozhi-esp32-IDF6.1` 目录，再执行：
+
+```powershell
+idf.py --version
+idf.py -C ./migration/idf61-project -B ./build-idf61 build
+```
+
+Check that the reported version is 6.1. `migration/idf61-project` is the CMake entry point; `build-idf61` is the output directory under the current project. Keep both `-C` and `-B`; running plain `idf.py build` from the IDF 6.1 project root is not supported by this layout.
+
+确认版本输出为 6.1。`migration/idf61-project` 是 CMake 构建入口，`build-idf61` 是当前工程下的输出目录。请保留 `-C` 和 `-B`；此工程布局不支持在 IDF 6.1 工程根目录直接执行 `idf.py build`。
+
+To flash and open the serial monitor from the same project directory / 需要烧录并查看日志时，在同一工程目录执行：
+
+```powershell
+idf.py -C ./migration/idf61-project -B ./build-idf61 -p COM20 flash monitor
+```
+
+The two sections are alternatives for different ESP-IDF environments; do not run both in one terminal without switching environments. Replace `COM20` with your actual port, or omit `-p COM20` for automatic detection. Close any existing serial monitor before flashing. The IDF 6.1 `flash` command also writes the matching Flash speech assets.
+
+以上两部分对应不同的 ESP-IDF 环境，请选择需要的版本，不要在未切换环境的同一终端中连续执行。将 `COM20` 替换为实际串口，或省略 `-p COM20` 自动识别。烧录前先退出占用串口的监视器；IDF 6.1 的 `flash` 同时烧录配套 Flash 语音资源。
 
 `02_SDCARD` remains the shared SD resource directory. `03_Firmware` contains the two modified merged firmware images listed below.
 
